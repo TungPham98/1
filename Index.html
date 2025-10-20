@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+  <title>Chúc mừng 20/10</title>
+  <style>
+    /* Reset và cơ bản */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      user-select: none;
+    }
+    html, body {
+      height: 100%;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #ffe4ec;
+      overflow: hidden;
+    }
+    .container {
+      position: relative;
+      width: 100vw;
+      height: calc(100vw * 9 / 16);
+      max-height: 100vh;
+      max-width: calc(100vh * 16 / 9);
+      margin: auto;
+      overflow: hidden;
+      border-radius: 20px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+      background: #ffd6e8;
+    }
+
+    /* Background hoa nhẹ */
+    .flower-bg {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background: 
+        radial-gradient(circle at 20% 30%, #ffc0cb44, transparent 60%),
+        radial-gradient(circle at 70% 70%, #ffb6c1aa, transparent 60%),
+        radial-gradient(circle at 50% 50%, #ffe4e1bb, transparent 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Slide chung */
+    .slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      padding: 25px 20px;
+      box-sizing: border-box;
+      color: #8b004b;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      z-index: 1;
+      animation: fadeIn 1s ease forwards;
+    }
+    .slide.active {
+      display: flex;
+    }
+
+    /* Slide 1 */
+    .slide1 h1 {
+      font-size: 1.8rem;
+      line-height: 1.4;
+      max-width: 90%;
+      font-weight: 700;
+      position: relative;
+      opacity: 0;
+      animation: fadeInUp 2s forwards 0.5s;
+    }
+
+    /* Animation bó hoa slide 1 */
+    .slide1::before {
+      content: "💐";
+      font-size: 5rem;
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateY(30px);
+      opacity: 0;
+      animation: flowerAppear 2s forwards 0.5s;
+      z-index: 2;
+    }
+
+    /* Letter style (slide 2-5,6) */
+    .letter {
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 20px;
+      padding: 20px 20px 40px;
+      box-shadow: 0 8px 15px rgba(219, 112, 147, 0.3);
+      max-width: 90%;
+      max-height: 85%;
+      overflow: auto;
+      color: #a00052;
+      font-weight: 600;
+    }
+    .letter h2 {
+      margin-bottom: 10px;
+      font-size: 1.6rem;
+    }
+    .letter p {
+      margin-top: 12px;
+      font-size: 1.1rem;
+      line-height: 1.4;
+      font-weight: 500;
+    }
+    .letter img {
+      max-width: 100%;
+      border-radius: 15px;
+      margin-top: 15px;
+      box-shadow: 0 6px 12px rgba(219, 112, 147, 0.4);
+      object-fit: contain;
+    }
+
+    /* Nút slide 6 */
+    #btn-yes, #btn-no {
+      background:#d63384;
+      color:#fff;
+      border:none;
+      border-radius:20px;
+      padding:12px 28px;
+      font-weight:600;
+      font-size:1.1rem;
+      cursor:pointer;
+      margin-right:15px;
+      box-shadow:0 6px 15px rgba(214,51,132,0.4);
+      transition: all 0.3s ease;
+      user-select: none;
+    }
+    #btn-no {
+      background:#ff4da6;
+      box-shadow: 0 6px 15px rgba(255,77,166,0.4);
+      position: relative;
+    }
+    #thank-you-msg {
+      color:#d63384;
+      font-weight:700;
+      margin-top:30px;
+      font-size:1.3rem;
+      display:none;
+    }
+
+    /* Lá thư cảm ơn (popup) */
+    #thank-you-letter {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      background: #fff0f5;
+      border-radius: 25px;
+      padding: 30px 40px;
+      box-shadow: 0 10px 25px rgba(219,112,147,0.5);
+      color: #a00052;
+      font-weight: 700;
+      font-size: 1.5rem;
+      text-align: center;
+      z-index: 9999;
+      transition: transform 0.3s ease;
+      user-select: none;
+      max-width: 80vw;
+    }
+    #thank-you-letter.active {
+      transform: translate(-50%, -50%) scale(1);
+    }
+    #close-thank-you {
+      margin-top: 20px;
+      background: #d63384;
+      color: white;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 15px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 6px 15px rgba(214,51,132,0.4);
+      user-select: none;
+      transition: background-color 0.3s ease;
+    }
+    #close-thank-you:hover {
+      background-color: #ab2a6a;
+    }
+
+    /* Hint */
+    .hint {
+      position: absolute;
+      bottom: 10px;
+      width: 100%;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #9a1a5f99;
+      user-select:none;
+      z-index: 3;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes flowerAppear {
+      from {
+        opacity: 0;
+        transform: translateX(-50%) translateY(30px) scale(0.5);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0) scale(1);
+      }
+    }
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+  </style>
+</head>
+<body>
+
+<div class="container" id="slides">
+  <!-- Nền hoa -->
+  <div class="flower-bg"></div>
+
+  <!-- Slide 1: Lời chúc -->
+  <div class="slide slide1 active">
+    <h1>💐 Chúc mừng ngày 20/10 💐<br>Chúc em luôn xinh đẹp, hạnh phúc và rạng rỡ! 💖</h1>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="slide">
+    <div class="letter">
+      <h2>🌸 Em là điều tuyệt vời nhất 🌸</h2>
+      <img src="your_image_1.jpg" alt="Ảnh 1" />
+      <p>Mỗi ngày bên em là một món quà. Cảm ơn em vì đã ở đây 💞</p>
+    </div>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="slide">
+    <div class="letter">
+      <h2>☀️ Nụ cười của em ☀️</h2>
+      <img src="your_image_2.jpg" alt="Ảnh 2" />
+      <p>Nụ cười của em khiến mọi thứ trở nên tươi sáng hơn 💫</p>
+    </div>
+  </div>
+
+  <!-- Slide 4 -->
+  <div class="slide">
+    <div class="letter">
+      <h2>🌷 Cảm ơn em 🌷</h2>
+      <img src="your_image_3.jpg" alt="Ảnh 3" />
+      <p>Vì luôn là nguồn động lực để anh cố gắng mỗi ngày 🥰</p>
+    </div>
+  </div>
+
+  <!-- Slide 5 -->
+  <div class="slide">
+    <div class="letter">
+      <h2>💖 Anh yêu em 💖</h2>
+      <img src="your_image_4.jpg" alt="Ảnh 4" />
+      <p>Mong chúng ta sẽ cùng nhau đi qua thật nhiều 20/10 nữa 💐</p>
+    </div>
+  </div>
+
+  <!-- Slide 6: Lời nhắn và nút -->
+  <div class="slide slide6">
+    <div class="letter" style="position: relative; user-select:none;">
+      <h2>🤗 Cho mình làm quen với em nha? 🤗</h2>
+      <div style="margin-top: 25px;">
+        <button id="btn-yes">Vâng</button>
+        <button id="btn-no">Không</button>
+      </div>
+      <p id="thank-you-msg">Cảm ơn 💖</p>
+    </div>
+  </div>
+
+  <!-- Gợi ý chạm -->
+  <div class="hint">(Chạm vào màn hình để tiếp tục)</div>
+</div>
+
+<!-- Popup lá thư cảm ơn -->
+<div id="thank-you-letter" aria-hidden="true" role="dialog" aria-modal="true">
+  Anh cảm ơn 💖
+  <br />
+  <button id="close-thank-you">Đóng</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  let current = 0;
+
+  const thankYouMsg = document.getElementById('thank-you-msg');
+  thankYouMsg.style.display = 'none';
+
+  const thankYouLetter = document.getElementById('thank-you-letter');
+  const closeThankYouBtn = document.getElementById('close-thank-you');
+
+  // Chuyển slide khi bấm body (ngoại trừ slide 6 khi nhấn nút)
+  document.body.addEventListener('click', (e) => {
+    // Nếu đang ở slide 6 và bấm vào nút thì không chuyển slide
+    if (current === slides.length - 1 && (e.target.id === 'btn-yes' || e.target.id === 'btn-no' || thankYouLetter.contains(e.target))) {
+      return;
+    }
+    slides[current].classList.remove('active');
+    current = (current + 1) % slides.length;
+    slides[current].classList.add('active');
+    // Ẩn lời cảm ơn mỗi khi quay lại slide 6
+    if(current === slides.length - 1) {
+      thankYouMsg.style.display = 'none';
+      resetBtnNo();
+      hideThankYouLetter();
+    }
+  });
+
+  // Nút "Vâng"
+  const btnYes = document.getElementById('btn-yes');
+  btnYes.addEventListener('click', (e) => {
+    e.stopPropagation(); // tránh chuyển slide
+    thankYouMsg.style.display = 'block';
+    showThankYouLetter();
+  });
+
+  // Nút "Không" chạy nhảy
+  const btnNo = document.getElementById('btn-no');
+
+  function resetBtnNo() {
+    btnNo.style.position = 'relative';
+    btnNo.style.left = '0';
+    btnNo.style.top = '0';
+    btnNo.style.transform = 'scale(1)';
+  }
+
+  btnNo.addEventListener('mouseenter', () => {
+    // Thu nhỏ lại
+    btnNo.style.transform = 'scale(0.6)';
+
+    // Tính vị trí mới trong vùng chứa (letter div)
+    const container = btnNo.parentElement.parentElement;
+    const maxX = container.clientWidth - btnNo.offsetWidth;
+    const maxY = container.clientHeight - btnNo.offsetHeight;
+
+    // Vị trí ngẫu nhiên mới
+    const randomX = Math.floor(Math.random() * maxX);
+    const randomY = Math.floor(Math.random() * maxY);
+
+    // Dịch chuyển vị trí
+    btnNo.style.position = 'absolute';
+    btnNo.style.left = randomX + 'px';
+    btnNo.style.top = randomY + 'px';
+  });
+
+  btnNo.addEventListener('mouseleave', () => {
+    btnNo.style.transform = 'scale(1)';
+  });
+
+  // Trên điện thoại: nút "Không" chạy khi chạm (touchstart)
+  btnNo.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    btnNo.style.transform = 'scale(0.6)';
+
+    const container = btnNo.parentElement.parentElement;
+    const maxX = container.clientWidth - btnNo.offsetWidth;
+    const maxY = container.clientHeight - btnNo.offsetHeight;
+
+    const randomX = Math.floor(Math.random() * maxX);
+    const randomY = Math.floor(Math.random() * maxY);
+
+    btnNo.style.position = 'absolute';
+    btnNo.style.left = randomX + 'px';
+    btnNo.style.top = randomY + 'px';
+  });
+
+  btnNo.addEventListener('touchend', () => {
+    btnNo.style.transform = 'scale(1)';
+  });
+
+  // Hiện lá thư cảm ơn
+  function showThankYouLetter() {
+    thankYouLetter.classList.add('active');
+    thankYouLetter.setAttribute('aria-hidden', 'false');
+  }
+
+  // Ẩn lá thư cảm ơn
+  function hideThankYouLetter() {
+    thankYouLetter.classList.remove('active');
+    thankYouLetter.setAttribute('aria-hidden', 'true');
+  }
+
+  // Đóng popup thư cảm ơn
+  closeThankYouBtn.addEventListener('click', () => {
+    hideThankYouLetter();
+  });
+
+  // Bấm ngoài popup cũng đóng được (tuỳ bạn)
+  thankYouLetter.addEventListener('click', (e) => {
+    if (e.target === thankYouLetter) {
+      hideThankYouLetter();
+    }
+  });
+
+</script>
+
+</body>
+</html>
